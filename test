@@ -1,0 +1,114 @@
+using System.Collections.Generic;
+using MelonLoader;
+using UnityEngine;
+
+namespace AkatikxonToolbox
+{
+    public class MainMod : MelonMod
+    {
+        // Lista de "BanLands" (nombres o IDs de jugadores baneados por ti)
+        private List<string> banLands = new List<string>();
+        private bool mostrarBanLands = false;
+        private Rect ventanaRect = new Rect(50, 50, 320, 400);
+
+        public override void OnUpdate()
+        {
+            // Detectar si tienes presionado Control (Izquierdo o Derecho)
+            bool ctrlPresionado = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+
+            if (ctrlPresionado)
+            {
+                // Ctrl + I -> Modo Cámara
+                if (Input.GetKeyDown(KeyCode.I))
+                {
+                    IntentarCambiarModo(true);
+                }
+
+                // Ctrl + O -> Modo Jugador
+                if (Input.GetKeyDown(KeyCode.O))
+                {
+                    IntentarCambiarModo(false);
+                }
+
+                // Ctrl + B -> Abrir / Cerrar menú BanLands
+                if (Input.GetKeyDown(KeyCode.B))
+                {
+                    mostrarBanLands = !mostrarBanLands;
+                }
+            }
+        }
+
+        private void IntentarCambiarModo(bool modoCamara)
+        {
+            // Aquí conectas con la variable real de consola activa del juego
+            bool consolaActiva = VerificarConsolaActiva();
+
+            if (!consolaActiva)
+            {
+                MelonLogger.Warning("No tienes consola activa en este servidor.");
+                // Aquí también puedes dibujar un aviso en pantalla por 3 segundos
+                return;
+            }
+
+            if (modoCamara)
+            {
+                // Ejecutar comando o función interna de modo cámara
+                MelonLogger.Msg("Cambiado a Modo Cámara.");
+            }
+            else
+            {
+                // Ejecutar comando o función interna de modo jugador
+                MelonLogger.Msg("Cambiado a Modo Jugador.");
+            }
+        }
+
+        private bool VerificarConsolaActiva()
+        {
+            // Reemplazar con el check real del objeto/script de consola en Slendytubbies 3
+            return true;
+        }
+
+        // Llamar a este método cuando un jugador entre a tu sala (ej. OnPhotonPlayerConnected)
+        public void RevisarAutoKick(string nombreJugador, bool soyHost)
+        {
+            // Solo actúa si eres el Host de la partida
+            if (!soyHost) return;
+
+            if (banLands.Contains(nombreJugador))
+            {
+                // Ejecutar kick automático del juego
+                MelonLogger.Msg($"[akatikxon's auto kick] Expulsando automáticamente a: {nombreJugador}");
+            }
+        }
+
+        public override void OnGUI()
+        {
+            if (!mostrarBanLands) return;
+
+            // Dibuja la ventana flotante de las BanLands
+            ventanaRect = GUI.Window(0, ventanaRect, DibujarVentanaBanLands, "BanLands - akatikxon's auto kick");
+        }
+
+        private void DibujarVentanaBanLands(int windowID)
+        {
+            GUILayout.Label("Jugadores en auto-kick (Solo como Host):");
+
+            for (int i = 0; i < banLands.Count; i++)
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(banLands[i]);
+
+                if (GUILayout.Button("Perdonar", GUILayout.Width(80)))
+                {
+                    banLands.RemoveAt(i);
+                    break;
+                }
+                GUILayout.EndHorizontal();
+            }
+
+            // Permite arrastrar la ventana con el mouse
+            GUI.DragWindow();
+        }
+    }
+}
+para test bro
