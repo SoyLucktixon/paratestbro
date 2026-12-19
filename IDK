@@ -1,0 +1,8 @@
+Hola Gemini, vengo desde otra sesión mía (estoy haciendo mods en C# para Slendytubbies 3 con MelonLoader y VS Code). Aquí tienes el resumen técnico de lo que estábamos armando para que continuemos desde aquí:
+1. Mi proyecto: Un mod tipo toolbox / utilidad en C# (MelonLoader) para Slendytubbies 3 en VS Code. Ya tengo programado un contador de FPS y ping.
+2. Nuevas funciones que voy a integrar en Core.cs:
+	• akatikxon's auto kick y BanLands: Un sistema de baneo local que solo funciona cuando soy el Host de la partida (si entro a partidas de otros, no hace nada). Cuando alguien en mi lista entra a mi sala, se le hace kick automático.
+	• Menú BanLands (Ctrl + B): Una ventana flotante hecha con OnGUI que muestra la lista de jugadores en auto-kick y un botón para quitarles el ban ("Perdonar").
+	• Cambio rápido de cámara/jugador (Ctrl + I / Ctrl + O): Cambia rápido entre modo cámara y modo jugador en servidores Sandbox usando Ctrl para no activarlo por accidente al escribir en el chat. Solo funciona si el Host activó la consola; si no está activa, el mod muestra un aviso de que no hay consola disponible.
+3. Estado actual: Ya tengo la estructura base en C# para OnUpdate, OnGUI, el filtro de Host y la ventana de BanLands subida a GitHub.
+Cuando esté listo, seguimos conectando esto con los métodos internos de Slendytubbies 3 (Photon / consola / kick) y añadiendo guardado en .txt para que las BanLands no se borren al cerrar el juego.
